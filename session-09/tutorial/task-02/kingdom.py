@@ -7,15 +7,17 @@ class Citizen:
 
     def pray(self):
         # TODO: Implement the pray method (printing a message)
-        pass
+        print(f"{self.name} prays to {self.god_of_choice}")
 
 # Next the Minister class
 
-class Minister():
+class Minister(Citizen):
     # TODO: Define a Minister class that inherits from Citizen
-    # TODO: - Implement a suggest_law method that prints the suggested law
     
-    pass
+    # TODO: - Implement a suggest_law method that prints the suggested law
+    def suggest_law(self,law):
+        self.law = law
+        print(f"{self.name} suggests {self.law}")
 
 
 # --- 2. THE LIONS ---
@@ -26,8 +28,10 @@ class Lion:
     
     def eat(self, person):
         # TODO: Implement the eat method (printing a message and reducing hunger level to 0)
-        
-        pass
+        self.eaten_person = person
+        if self.eaten_person:
+            self.hunger_level = 0
+            print(f"{self.eaten_person.name} was eaten by lions. {self.name}'s hunger level is {self.hunger_level}")
 
 # --- 3. THE DEN ---
 class Den:
@@ -36,13 +40,21 @@ class Den:
 
     def throw_in(self, person):
         # TODO: Implement the throw_in method 
+        self.person = person
         # TODO:   - printing messages
+        print(f"{self.person.name} was throw in the cage")
         # TODO:   - making lions eat the person if they are hungry, one person feeds one lion
-        
-        pass
+        for lion in self.lions:
+            if lion.hunger_level > 0:
+                lion.eat(self.person)
+                break   #works here for loop
+          
 
     def check_lions(self): 
         # TODO: Implement the check_lions method
         # TODO:  - printing the status of each lion 
-        
-        pass
+        for lion in self.lions:
+            if lion.hunger_level > 0:
+                print(f"{lion.name} is hungry. Hunger lvevel: {lion.hunger_level}")
+            else: 
+                print(f"{lion.name} is not hungry. Hunger lvevel: {lion.hunger_level}")
